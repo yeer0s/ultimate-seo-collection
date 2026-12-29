@@ -4,6 +4,12 @@ All notable changes to the Ultimate SEO Collection. Versions follow [Semantic Ve
 
 ## [Unreleased]
 
+### Sources
+- Removed five dead or redirected links from the practitioner digests; one claim now cites Google's
+  core-updates page. IndexNow participants re-read from indexnow.org (2026-12-29). Dropped one citation
+  of files this pack does not ship.
+- Pointed two claims at pages that support them and dropped a visit threshold with no source left.
+
 ### Fixed
 - `merge_rows.py`: `_method/verticals.json` may be a list or `{"verticals": [...], "aliases": {...}}`;
   verticals match on whole words (`credit_card` no longer marks `car`); a hand-corrected cell such as

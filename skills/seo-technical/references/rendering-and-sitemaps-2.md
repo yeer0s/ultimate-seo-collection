@@ -119,7 +119,7 @@ Wire into your CMS or deployment pipeline. Place the key file at the documented 
 What to send and to whom:
 
 - Send only **canonical** URLs, and send them once for each deploy; the triggers are new pages, substantive updates and deletions; minor edits do not qualify `[practitioner]`. Take them from the same URL source as the sitemap (see Sitemap.xml above).
-- One submission reaches every participating engine (Bing, Yandex, Seznam, Naver and others) — check the current participant list before naming engines `[documented: https://www.indexnow.org/faq, 2026-10-11]`. Google does not take part; for Google, the sitemap and internal links are the signals.
+- One submission reaches every participating engine (listed 2026-12-29: Bing, Yandex, Seznam, Naver, Yep, Internet Archive, Amazonbot; not Google) [documented: https://www.indexnow.org/searchengines.json, 2026-12-29] — check the current participant list before naming engines `[documented: https://www.indexnow.org/faq, 2026-10-11]`. Google does not take part; for Google, the sitemap and internal links are the signals.
 - Up to 10,000 URLs per POST `[documented: https://www.indexnow.org/documentation, 2026-10-11]`. Make relative paths absolute before submitting `[practitioner]`.
 
 ## JS rendering — *working ≠ visible*

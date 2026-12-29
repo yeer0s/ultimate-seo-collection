@@ -39,13 +39,13 @@ Architecture / on-page
 19. Don't over-invest in sitemaps; crawlable internal linking first — [practitioner] — weblinkr.net
 20. Thin starter pages, see what ranks, then build out — new sites — [practitioner] — weblinkr.net
 21. Consolidate thin pages into comprehensive guides and 301 the thin URLs — [measured: MAINSTREAM #18 (+110% sessions), #19 (+74% conversions)] — digitalapplied.com
-22. Update pages still pulling 50+ visits/month but declining; refresh facts to the current year — [measured: MAINSTREAM #56, #57] — https://yoast.com/update-or-delete-old-content-on-your-site/ ; https://surferseo.com/blog/content-pruning
+22. Update pages that still get traffic but are declining; refresh facts to the current year — [measured: MAINSTREAM #56, #57] — https://yoast.com/update-or-delete-old-content-on-your-site/
 23. Update/delete/merge decision per page, never blanket deletes — [practitioner] — yoast.com
 24. Fix hreflang with a validator (67% of sites have errors) — multi-locale sites; pt-PT-only means a self/x-default pair at most — [practitioner] — ahrefs.com/blog/hreflang-study
 25. Migration: 301 not 302, no chains, map every URL, no homepage catch-all, strip noindex/robots blocks on the new host — [practitioner]; [measured: MAINSTREAM #133] is the survivors' side — seocompaniesreviewed.com
 26. Treat CWV as a small real signal; fix for users, not rankings — [measured: MAINSTREAM #131, #132] — corewebvitals.io
 27. Schema for software/ratings to lift CTR — FAQ half retired [documented: https://developers.google.com/search/updates, 2026-10-11] — [measured: MAINSTREAM #138, #141] — weblinkr.net
-28. Product schema on product pages for AI agents/shopping — [measured: MAINSTREAM #139, #141; EXPERIMENTAL #140] — https://dev.to/guestpostdiscovery/the-developers-guide-to-seo-in-2026-its-not-about-clicks-its-about-llm-readability-4oc3
+28. Product schema on product pages for AI agents/shopping — [measured: MAINSTREAM #139, #141; EXPERIMENTAL #140]
 29. Title tests measured in GSC CTR, never headline-analyzer scores — [measured: MAINSTREAM #168] — seoclarity.net
 30. Critical facts (price, specs, credentials) in HTML, never only in companion files — [practitioner] — powerfulcombo.com
 
@@ -92,7 +92,7 @@ Tools / process
 66. Agent workflow: find AI prompts where competitors appear and you don't — [practitioner] — ahrefs.com
 67. Agent workflow: find outdated sources AI systems cite in your topic; publish the replacement — [practitioner] — ahrefs.com
 68. Agent workflow: monitor Reddit conversations in your category — [practitioner] — ahrefs.com
-69. Audit output = 10–15 prioritised fixes, not a 40-page PDF — [practitioner] — ahrefs.com ; https://stormy.ai/blog/automated-technical-seo-guide-2026
+69. Audit output = 10–15 prioritised fixes, not a 40-page PDF — [practitioner] — ahrefs.com/blog/agentic-seo/
 70. Connect GSC via `mcp-gsc` (free) before any paid connector — [practitioner] — seoprofy.com
 71. A fixed "setup prompt" so agent runs are consistent across workflows — [practitioner] — ahrefs.com
 72. Chunk large crawls; never hand an agent 500k rows at once — [practitioner] — ahrefs.com
@@ -102,7 +102,7 @@ Tools / process
 
 **Superseded for the community itself (2026-09-22):** the agentic-SEO community has since been collected and read directly — see its primary corpus layer above, which confirms overclaim patterns 1 and 3 from inside the community. This section remains the trade-press view. Plainly: that community had no indexed third-party footprint. Nine searches, including its literal name, produced no page naming it, quoting a thread, or giving a member count; the community guides listing ~20 SEO communities omit it. Everything in this section stands on trade-press and vendor discourse about "agentic SEO", not on what the community says. Read it as "the agentic conversation", and re-source it if the community is ever read directly.
 
-What the discourse adds: the workflow catalogue in Tactics 63–73 (agent loops over GSC/crawl/SERP data · ahrefs.com/blog/agentic-seo/), the MCP tooling layer listed under Tooling folklore, and one useful reframing of the deliverable — 10–15 prioritised fixes made directly in the repo instead of the 50-page PDF · stormy.ai.
+What the discourse adds: the workflow catalogue in Tactics 63–73 (agent loops over GSC/crawl/SERP data · ahrefs.com/blog/agentic-seo/), the MCP tooling layer listed under Tooling folklore, and one useful reframing of the deliverable — 10–15 prioritised fixes instead of a 40-page PDF · ahrefs.com/blog/agentic-seo/.
 
 Overclaim patterns:
 1. Autonomy — the claim of a fully autonomous end-to-end loop that audits, fixes and validates is made only by the vendors selling it (Nuwtonic, AgenticSEO, Agentive SEO on G2). Ahrefs' own guide: agents reason the way chatbots do and make the same inference errors, and fail more on longer workflows · https://www.g2.com/products/nuwtonic/discuss
