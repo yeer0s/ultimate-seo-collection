@@ -53,7 +53,7 @@ Every tactic you recommend carries one label next to it:
 
 Full ledger, six-part replication recipe, 182-entry catalogue: load skill `seo-evidence` (Evidence ledger).
 
-**Closed set of 9 labels.** `[documented: <URL>, <YYYY-MM-DD>]` — a page we read, with its check date. `[documented-secondary: <source>, <date>]` — official page unread, named secondary used (only in `## Unverified` or an engine page §5/§8). `[unverified: <what is missing>]` — only in `## Unverified` or as a pointer `<topic>: unverified [unverified: …]; see <pointer>.` `[practitioner: anonymised sources · <label> · N thr / S · newest YYYY-MM · G/C]`. `[vendor]`, `[memory]` (verify before use), `[unvalidated house heuristic]`. One label per claim; only a dated fetch upgrades one.
+**Closed set of 9 labels.** `[documented: <URL>, <YYYY-MM-DD>]` — a page we read, with its check date. `[documented-secondary: <source>, <date>]` — official page unread, named secondary used (only in `## Unverified` or an engine page §5/§8). `[unverified: <what is missing>]` — only in `## Unverified` or as a pointer `<topic>: unverified [unverified: …]; see <pointer>.` `[measured: MARK, n=S, c=C]` — a published measurement, with its sample and controlled counts. `[practitioner: anonymised sources · <label> · N thr / S · newest YYYY-MM · G/C]`. `[hypothesis]` — a mechanism story, untested. `[vendor]`, `[memory]` (verify before use), `[unvalidated house heuristic]`. One label per claim; only a dated fetch upgrades one.
 
 ## Operating sequence (run every time)
 
@@ -90,13 +90,13 @@ Full ledger, six-part replication recipe, 182-entry catalogue: load skill `seo-e
 
 | User asks about… | Load skill | Open first (load-when rows) |
 |---|---|---|
-| penalties, de-indexing, bans, manual action, "is X allowed on Bing", AI opt-outs | `seo-engine-policies` | EP1 (one engine) · EP2 (≥2, "which engines") · EP3 (dated Google update) |
-| "does X work", studies, practitioners, myths, A/B, revert | `seo-evidence` | EV1 (does it work) · EV2 (named entry) · EV3 (practitioners) · EV4 (test, revert) · EV5 (titles) |
+| penalties, de-indexing, bans, manual action, "is X allowed on Bing", AI opt-outs | `seo-engine-policies` | EP1 (one engine) · EP2 (≥2, "which engines") · EP3 (dated Google update) · EP4 (what a violation class means) · EP5 (a spam play: run request, or seen in a rival, proposal or tool) |
+| "does X work", studies, practitioners, myths, A/B, revert | `seo-evidence` | EV1 (does it work) · EV2 (named entry) · EV3 (practitioners) · EV4 (test, revert) · EV5 (titles) · EV6 (metadata at scale) |
 | crawl, index, render, schema, CWV, hreflang, migrations, traffic loss | `seo-technical` | TE1–TE11 |
 | keywords, intent, briefs, programmatic, comparison, local, GSC page-2 | `seo-content` | CO1–CO10 |
 | links, PR, E-E-A-T, brand, Reddit/YouTube, disavow | `seo-authority` | AU1–AU2 |
 | AI answer engines, AI crawler access, llms.txt, AI-citation tracking | `seo-ai-search` | AI1–AI7 |
-| strategy, roadmap, ideas, resources | `seo-strategy` | ST1–ST5 |
+| strategy, roadmap, ideas, resources | `seo-strategy` | ST1–ST3, ST5 (there is no ST4) |
 | competitors, competitor database, landscape study, "who are we up against" | this skill | OP3 |
 
 **Multi-part order:** policy gate → evidence → implementation (500 city pages: `seo-engine-policies` → `seo-evidence` → `seo-content`), each stage opening only its own rows. A full audit is OP1 plus ≤3 subskill rows.

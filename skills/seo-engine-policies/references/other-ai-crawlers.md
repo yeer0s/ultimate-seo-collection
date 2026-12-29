@@ -169,18 +169,27 @@
 
 ### Apple
 - «Site rules for Applebot-Extended are not considered in ranking for Search.» {ap-applebot} [documented: https://support.apple.com/en-us/119829, 2026-10-11]
+
+| ID | Topic | Status |
+|---|---|---|
 | — | Spam penalties | not addressed |
 
 ### Common Crawl
+| ID | Topic | Status |
+|---|---|---|
 | — | Spam penalties | not addressed |
 
 ### Meta
 - FacebookExternalHit «might bypass robots.txt when performing security or integrity checks» {meta-crawlers} [documented: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers, 2026-10-11]
 
 ### ByteDance
+| ID | Topic | Status |
+|---|---|---|
 | — | Enforcement | not addressed |
 
 ### Amazon
+| ID | Topic | Status |
+|---|---|---|
 | — | Spam penalties | not addressed |
 
 ## 7. Detection and recovery
@@ -195,6 +204,8 @@
 - «crawlers may cache the contents of `robots.txt` for up to 24 hours» {meta-crawlers} [documented: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers, 2026-10-11]
 
 ### ByteDance
+| ID | Topic | Status |
+|---|---|---|
 | — | Detection and recovery | not addressed |
 
 ### Amazon

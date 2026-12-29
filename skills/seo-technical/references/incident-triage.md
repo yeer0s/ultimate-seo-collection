@@ -35,7 +35,7 @@ Two corrections this skill used to get wrong:
 
 Pattern: **position held, impressions flat or up, clicks down.** Treat it as its own class only once the deploy, indexing and manual-action rows above have come back clean.
 
-**1. Isolate the queries.** In GSC compare the last 28 days with the 28 before, weekdays matched. Keep queries whose **CTR fell by 20% or more while impressions changed by no worse than −10%**, with average position roughly unchanged; take the 20 that lost the most clicks `[unvalidated house heuristic]`. Before trusting the comparison, check the data-reliability windows in skill `seo-engine-policies` › google-updates-timeline.
+**1. Isolate the queries.** In GSC compare the last 28 days with the 28 before, weekdays matched. Keep queries whose **CTR fell by 20% or more while impressions changed by no worse than −10%**, with average position roughly unchanged; take the 20 that lost the most clicks `[unvalidated house heuristic]`. Before trusting the comparison, check the data-reliability windows in skill `seo-engine-policies` › google-updates-timeline-2 § Data-reliability windows.
 
 **2. Confirm the SERP for each query.** Logged out, with location and language matched (pt-PT / Portugal for Mowei), record: is an AI Overview shown; are we cited in it (visible, or behind "show more"); who else is cited; how many organic results sit above the fold. Keep a dated screenshot — the SERP changes while you work.
 

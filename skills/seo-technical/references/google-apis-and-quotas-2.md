@@ -62,8 +62,8 @@ The two commonest failures are permission, not code — a `403` on either API al
 
 ## Cross-references
 
-- skill `seo-content` › gsc-page2-audit — what to *do* with Search Analytics rows: anonymization trap, banding, cannibalization triage, output contract.
-- skill `seo-content` › keyword-research-1 — the GSC mining workflow; `#validation-stack--operational-details` for volume-source selection.
+- skill `seo-content` › gsc-page2-audit — what to *do* with Search Analytics rows: anonymization trap, banding, cannibalization triage; its output contract is in gsc-page2-audit-2.
+- skill `seo-content` › keyword-research-1 — the GSC mining workflow; skill `seo-content` › keyword-research-2 § Validation stack — operational details — volume-source selection.
 - skill `seo-evidence` › experiments-and-revert-2 — verdict thresholds and revert triggers. This file supplies the boundary dates that invalidate a naive comparison; that file owns the decision rule.
 - `rendering-and-sitemaps.md#core-web-vitals` — the CWV bar; `rendering-and-sitemaps-2.md#indexnow` — the general-purpose submission protocol the Indexing API is not.
 - `performance-images-and-sitemaps-1.md#lcp-subparts` — what the CrUX LCP subpart fields mean.

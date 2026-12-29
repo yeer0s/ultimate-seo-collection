@@ -28,7 +28,7 @@ Open one reference per load-when row the question touches (a "by H2" row: only t
 | EP2 | the answer cites ≥2 engines, or "which engines" / "all engines" | [engine-matrix.md](references/engine-matrix.md), then EP1 per engine the answer quotes (≤3); "which engines matter in a market" is the matrix plus skill `seo-strategy` › strategy-playbooks, no engine page |
 | EP3 | a dated Google update, "was it an update", timeline | by H2: [policy and documentation changes](references/google-updates-timeline.md) or [core/spam rollouts, data windows, unverified](references/google-updates-timeline-2.md) |
 | EP4 | asked what a violation class means | [policy-taxonomy.md](references/policy-taxonomy.md) |
-| EP5 | a spam play: run request, or seen in a rival, proposal, tool, offer | by H2: [1](references/spam-playbook.md), [2](references/spam-playbook-2.md), [3](references/spam-playbook-3.md), [4](references/spam-playbook-4.md), [5](references/spam-playbook-5.md), [6](references/spam-playbook-6.md), [7](references/spam-playbook-7.md), [8](references/spam-playbook-8.md), [9](references/spam-playbook-9.md) |
+| EP5 | a spam play: run request, or seen in a rival, proposal, tool, offer | by H2: [1](references/spam-playbook.md) links, index of all plays; [2](references/spam-playbook-2.md) cloaking, doorways, scaled content; [3](references/spam-playbook-3.md) parasite, hacks, fake reviews; [4](references/spam-playbook-4.md) AI, local, indexing; [5](references/spam-playbook-5.md) attacks, tools, agencies; [6](references/spam-playbook-6.md) more cloaking; [7](references/spam-playbook-7.md) domains, markup; [8](references/spam-playbook-8.md) trust, more links, reviews; [9](references/spam-playbook-9.md) more AI, attacks |
 
 ## Engine index
 

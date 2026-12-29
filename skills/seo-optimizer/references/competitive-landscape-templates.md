@@ -10,6 +10,7 @@
 - F. TRAFFIC columns
 - G. README skeleton
 - H. SNAPSHOT skeleton
+- I. LINKS-AUTHORITY columns
 
 Replace `<…>` placeholders. Keep the section numbers stable so files stay grep-able across runs.
 
@@ -89,7 +90,11 @@ owner_group, founded, employees, revenue_eur, revenue_year, traffic_monthly_est,
 trustpilot, complaint_index, app_rating, gated_results (bool|null), threat_to_subject (1–5),
 threat_reason, last_verified (YYYY-MM-DD)
 ```
-Validate after every write: every line must `json.loads`.
+Validate after every write: every line must `json.loads`. `scripts/merge_rows.py` turns `verticals[]`
+into the COVERAGE columns listed in `_method/verticals.json` (a list of keys, or
+`{"verticals": [...], "aliases": {...}}`); without that file it uses the values found in the rows.
+Read the `issues` it prints: conflicts between two rows, verticals that match no key (their COVERAGE cell
+stays blank, which is not white space) and firms or cells of the old MASTER that were dropped.
 
 ## D. FEATURES matrix columns (Y / N / P / ? / –)
 
@@ -110,14 +115,33 @@ badges, review_score, review_count, review_note, google_rating, app_ios, app_and
 controversies_sanctions, complaint_themes, evidence_file, last_verified
 ```
 
+The dashboard reads these names from `matrices/TRUST.csv`.
+
 ## F. TRAFFIC columns (with grade)
+
+Two files, both optional; the dashboard draws one tab per file and skips a column the file lacks or that has
+no value in any row. Under the table it names the empty columns and the CSV columns it does not read.
+
+`matrices/TRAFFIC-TRIANGULATED.csv` — one graded estimate per domain:
 
 ```
 threat_rank, firm, slug, domain, visits_mo_best, range_low, range_high, grade (A–D), sources_used,
-national_rank, rank_bucket_real_users, mom_change, app ratings…, social…, notes
+national_rank, rank_bucket_real_users, notes
+```
+
+`matrices/TRAFFIC-APPS.csv` — apps and audience per firm:
+
+```
+threat_rank, firm, slug, domain, visits_mo_best, national_rank, mom_change,
+ios_rating, ios_count, android_rating, android_installs, facebook_followers, youtube_subscribers, notes
 ```
 Grades: A = audited / first-party; B = two independent estimates agree within ~25 %; C = one panel
 estimate or calibrated rank; D = rank only / conflicting.
+
+These names are canonical. The dashboard still reads the names older packs used: in TRUST `pq_index`,
+`pq_label`, `pq_resolution_pct`, `pq_category_rank`, `trustpilot_score`, `trustpilot_reviews`; in TRAFFIC
+`best_monthly_visits` / `visits_mo`, `low`, `high`, `confidence`, `sources_count`, `pt_rank`,
+`crux_pt_rank_bucket`.
 
 ---
 
@@ -138,3 +162,17 @@ estimate or calibrated rank; D = rank only / conflicting.
 3. **Per vertical** table (leaders | open ground for the subject).
 4. **Decisions for the owner** (numbered, yes/no phrasing) + register facts verified.
 5. **Confidence and what is still open** + saturation line (per-round yield, verdict, monitoring cadence).
+
+---
+
+## I. LINKS-AUTHORITY columns
+
+`matrices/LINKS-AUTHORITY.csv` (optional) feeds the dashboard's Backlinks tab, one row per domain:
+
+```
+domain, role, ahrefs_dr, ahrefs_linking_websites, cc_ref_domains, cc_gov_referrers_n,
+cc_media_referrers_n, openpagerank_score, wikipedia_pt_pages, cc_top_referrers
+```
+`cc_` = Common Crawl web graph; write the release you used in `dimensions/backlinks-authority.md`.
+`wikipedia_pt_pages` belongs to the Portuguese example market (the tab labels it `Wiki PT`); leave it blank in
+another one.

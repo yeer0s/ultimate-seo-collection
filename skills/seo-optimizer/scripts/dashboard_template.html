@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <style>
-:root{--bg:#fbfaf6;--panel:#ffffff;--ink:#1d2321;--muted:#5d6763;--line:#e3e1d8;--accent:#1f7a5c;--accent-soft:#e3f2ec;
---t5:#b3261e;--t4:#d9822b;--t3:#c9a227;--t2:#6b8f71;--t1:#9aa5a0;--yes:#1f7a5c;--part:#c9a227;--no:#d4d1c7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1c211f;--ink:#e8ece9;--muted:#9aa5a0;--line:#2c3330;--accent:#5cc49b;--accent-soft:#1f332b;--no:#3a413e}}
-:root[data-theme="dark"]{--bg:#141816;--panel:#1c211f;--ink:#e8ece9;--muted:#9aa5a0;--line:#2c3330;--accent:#5cc49b;--accent-soft:#1f332b;--no:#3a413e}
+:root{--bg:#fbfaf6;--panel:#ffffff;--ink:#1d2321;--muted:#5d6763;--line:#e3e1d8;--accent:#1f7a5c;--accent-soft:#e3f2ec;--on:#ffffff;--on-accent:#ffffff;
+--t5:#b3261e;--t4:#b45309;--t3:#8a6a00;--t2:#4a7352;--t1:#66706c;--yes:#1f7a5c;--part:#8a6a00;--no:#d4d1c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--panel:#1c211f;--ink:#e8ece9;--muted:#9aa5a0;--line:#2c3330;--accent:#5cc49b;--accent-soft:#1f332b;--on-accent:#0f1513;--no:#3a413e}}
+:root[data-theme="dark"]{--bg:#141816;--panel:#1c211f;--ink:#e8ece9;--muted:#9aa5a0;--line:#2c3330;--accent:#5cc49b;--accent-soft:#1f332b;--on-accent:#0f1513;--no:#3a413e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Georgia,"Iowan Old Style",serif}
 header{padding:28px 16px 12px;max-width:1280px;margin:0 auto}
@@ -21,22 +21,27 @@ main{max-width:1280px;margin:0 auto;padding:0 16px 60px}
 .kpi b{display:block;font-size:24px}.kpi span{font:12px system-ui,sans-serif;color:var(--muted)}
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px;font-family:system-ui,sans-serif}
 nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px}
-nav.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;font:13px/1.35 system-ui,sans-serif}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap;font-weight:600}
+th{position:sticky;top:0;background:var(--panel);white-space:nowrap;font-weight:600}
+th button{border:0;background:none;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer;text-align:inherit}
+th[aria-sort="ascending"] button::after{content:" \25B2"}
+th[aria-sort="descending"] button::after{content:" \25BC"}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 tr:hover td{background:var(--accent-soft)}
-.pill{display:inline-block;min-width:22px;text-align:center;border-radius:4px;padding:1px 6px;color:#fff;font-weight:700}
+.pill{display:inline-block;min-width:22px;text-align:center;border-radius:4px;padding:1px 6px;color:var(--on);font-weight:700}
 .t5{background:var(--t5)}.t4{background:var(--t4)}.t3{background:var(--t3)}.t2{background:var(--t2)}.t1,.t0{background:var(--t1)}
-.cell{display:inline-block;width:18px;height:18px;border-radius:3px;text-align:center;font-size:11px;line-height:18px;color:#fff}
-.Y{background:var(--yes)}.P{background:var(--part)}.N{background:var(--no);color:var(--muted)}.Q{background:transparent;color:var(--muted)}
-.X{background:var(--accent)}
+.cell{display:inline-block;width:18px;height:18px;border-radius:3px;text-align:center;font-size:11px;line-height:18px;color:var(--on)}
+.Y{background:var(--yes)}.P{background:var(--part)}.N{background:var(--no);color:var(--ink)}.Q{background:transparent;color:var(--muted)}
+.X{background:var(--accent);color:var(--on-accent)}
 input[type=search]{font:14px system-ui,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:min(420px,100%);margin:6px 0 10px}
 a{color:var(--accent)}
 .note{font:12px system-ui,sans-serif;color:var(--muted);max-width:420px}
 section{display:none}section.on{display:block}
-.rot th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;white-space:nowrap;vertical-align:bottom}
+.rot th.v button{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;white-space:nowrap}
+.rot th.v{vertical-align:bottom}
 </style>
 </head>
 <body>
@@ -44,66 +49,115 @@ section{display:none}section.on{display:block}
 <h1 id="h1">__TITLE__</h1>
 <div class="sub">Snapshot <span id="snapdate"></span> · read <a href="01-LANDSCAPE-SNAPSHOT.md">01-LANDSCAPE-SNAPSHOT.md</a> first · folder map <a href="00-README.md">00-README.md</a></div>
 <div class="kpis" id="kpis"></div>
-<nav class="tabs" id="tabs"></nav>
+<nav class="tabs" id="tabs" aria-label="Dashboard sections"></nav>
 </header>
 <main>
 <section id="s-top"><h2>Top-30 threats (cross-cluster judgement)</h2><div class="wrap"><table id="t-top"></table></div>
 <p class="note">Source: dimensions/threat-ranking-and-white-space.md. Threat 1–5; trend over 12–24 months.</p></section>
-<section id="s-master"><h2>All firms</h2><input type="search" id="q-master" placeholder="Filter (name, vertical, regulator, model…)"><div class="wrap"><table id="t-master"></table></div></section>
-<section id="s-cov"><h2>Coverage: firm × subject vertical</h2><input type="search" id="q-cov" placeholder="Filter"><div class="wrap rot"><table id="t-cov"></table></div></section>
-<section id="s-feat"><h2>Capabilities: firm × feature</h2><input type="search" id="q-feat" placeholder="Filter"><div class="wrap rot"><table id="t-feat"></table></div>
+<section id="s-master"><h2>All firms</h2><input type="search" id="q-master" aria-label="Filter all firms" placeholder="Filter (name, vertical, regulator, model…)"><div class="wrap"><table id="t-master"></table></div></section>
+<section id="s-cov"><h2>Coverage: firm × subject vertical</h2><input type="search" id="q-cov" aria-label="Filter coverage by firm" placeholder="Filter"><div class="wrap rot"><table id="t-cov"></table></div></section>
+<section id="s-feat"><h2>Capabilities: firm × feature</h2><input type="search" id="q-feat" aria-label="Filter capabilities by firm, group or evidence" placeholder="Filter"><div class="wrap rot"><table id="t-feat"></table></div>
 <p class="note">Y yes · P partial · N no · ? unknown · – not applicable. Subject row from the baseline file in dimensions/.</p></section>
-<section id="s-tri"><h2>Traffic, triangulated (best estimate + range + confidence)</h2><input type="search" id="q-tri" placeholder="Filter"><div class="wrap"><table id="t-tri"></table></div><p class="note">A = audited/self-reported with source · B = 2+ independent sources within ±35 % · C = single panel · D = rank only. CrUX = real Chrome-user popularity buckets. Source: dimensions/traffic-triangulated.md</p></section>
-<section id="s-links"><h2>Backlinks & authority</h2><input type="search" id="q-links" placeholder="Filter"><div class="wrap"><table id="t-links"></table></div><p class="note">Ahrefs public DR / linking sites; Common Crawl web graph Jul–Sep 2026 referring domains. Source: dimensions/backlinks-authority.md</p></section>
-<section id="s-traffic"><h2>Traffic, apps & audience (estimates)</h2><input type="search" id="q-traffic" placeholder="Filter"><div class="wrap"><table id="t-traffic"></table></div><p class="note">Estimates — see the traffic dimension file for grades and sources. Store ratings pooled across countries. Source: dimensions/traffic-apps-audience.md</p></section>
-<section id="s-trust"><h2>Trust & reputation</h2><input type="search" id="q-trust" placeholder="Filter"><div class="wrap"><table id="t-trust"></table></div></section>
+<section id="s-tri"><h2>Traffic, triangulated (best estimate + range + grade)</h2><input type="search" id="q-tri" aria-label="Filter graded traffic" placeholder="Filter"><div class="wrap"><table id="t-tri"></table></div><p class="note">A = audited / first-party · B = two independent estimates agree within ~25 % · C = one panel estimate or calibrated rank · D = rank only / conflicting. Real-user rank bucket = public browser-telemetry popularity bucket (CrUX). Source: matrices/TRAFFIC-TRIANGULATED.csv, dimensions/traffic-triangulated.md</p><p class="note" id="u-tri"></p></section>
+<section id="s-links"><h2>Backlinks & authority</h2><input type="search" id="q-links" aria-label="Filter backlinks and authority" placeholder="Filter"><div class="wrap"><table id="t-links"></table></div><p class="note">Ahrefs public DR / linking sites; Common Crawl web graph referring domains. Release and read dates: dimensions/backlinks-authority.md. Source: matrices/LINKS-AUTHORITY.csv</p><p class="note" id="u-links"></p></section>
+<section id="s-traffic"><h2>Traffic, apps & audience (estimates)</h2><input type="search" id="q-traffic" aria-label="Filter apps and audience" placeholder="Filter"><div class="wrap"><table id="t-traffic"></table></div><p class="note">Estimates — see the traffic dimension file for grades and sources. Store ratings pooled across countries. Source: matrices/TRAFFIC-APPS.csv, dimensions/traffic-apps-audience.md</p><p class="note" id="u-traffic"></p></section>
+<section id="s-trust"><h2>Trust & reputation</h2><input type="search" id="q-trust" aria-label="Filter trust and reputation" placeholder="Filter"><div class="wrap"><table id="t-trust"></table></div><p class="note" id="u-trust"></p></section>
 </main>
 <script>
 const DATA=/*__DATA__*/null;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pill=v=>{const n=parseInt(v)||0;return `<span class="pill t${Math.min(5,n)}">${esc(v||"–")}</span>`};
-const cell=v=>{v=(v||"").trim();const c=v==="Y"?"Y":v==="P"?"P":v==="N"?"N":"Q";return `<span class="cell ${c}">${esc(v||"·")}</span>`};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// "~~4~~ → 3 [corrected 2026-10-01: file]" reads as "3": the correction markup of the P6b editor is not data.
+const clean=v=>String(v??"").replace(/~~.*?~~\s*(?:→|->)?/g," ").replace(/[(\[]\s*corrected[^)\]]*[)\]]/gi," ").replace(/\s+/g," ").trim();
+const full=v=>{const s=String(v??"").trim();return s&&s!==clean(s)?` title="${esc(s)}"`:""};
+const pill=v=>{const s=clean(v),n=parseInt(s)||0;return `<span class="pill t${Math.max(0,Math.min(5,n))}"${full(v)}>${esc(s||"–")}</span>`};
+const cell=v=>{const s=clean(v),c=s==="Y"?"Y":s==="P"?"P":s==="N"?"N":"Q";return `<span class="cell ${c}"${full(v)}>${esc(s||"·")}</span>`};
 const nm=(r,label)=>r._link?`<a href="${esc(r._link)}">${esc(label)}</a>`:esc(label);
+const note=v=>`<span class="note">${esc(v)}</span>`;
+// A column is {k: canonical CSV name, l: label, a: older names still read, v: matrix cell, n: small text}.
+const col=([k,l,a,n])=>({k,l,a:a||[],n:!!n});
+const val=(r,c)=>{for(const k of [c.k].concat(c.a||[])){const v=r[k];if(v!=null&&String(v).trim()!=="")return v}return ""};
+// "2.5M" > "500k": read k / M / B(n) suffixes and thousands separators before comparing.
+const MULT={k:1e3,m:1e6,b:1e9,bn:1e9};
+function num(v){
+  const s=clean(v).toLowerCase().replace(/^[~≈<>≤≥€$£+]\s*/,"");
+  const m=/^(-?\d+(?:[  .,]\d+)*)\s*(k|m|bn|b)?(?=$|[^a-z0-9])/.exec(s);
+  if(!m)return NaN;
+  let d=m[1].replace(/[  ]/g,"");
+  if(!m[2]&&/^-?[1-9]\d{0,2}(?:[.,]\d{3})+$/.test(d))d=d.replace(/[.,]/g,"");
+  else{const i=Math.max(d.lastIndexOf("."),d.lastIndexOf(","));if(i>=0)d=d.slice(0,i).replace(/[.,]/g,"")+"."+d.slice(i+1)}
+  const n=parseFloat(d);return isNaN(n)?NaN:n*(MULT[m[2]]||1);
+}
+const empty=v=>String(v??"").trim()==="";
+// A column is numeric when at least half of its filled cells are numbers: "n/a" then stays below them in both directions.
+const numeric=vs=>{const f=vs.filter(v=>!empty(v));return f.length>0&&f.filter(v=>!isNaN(num(v))).length*2>=f.length};
+function cmp(x,y,dir,isNum){
+  if(empty(x)||empty(y))return empty(x)-empty(y);
+  if(isNum){
+    const nx=num(x),ny=num(y);
+    if(isNaN(nx)!==isNaN(ny))return isNaN(nx)-isNaN(ny);
+    if(!isNaN(nx)&&nx!==ny)return(nx-ny)*dir;
+  }
+  return String(x).localeCompare(String(y),undefined,{numeric:true,sensitivity:"base"})*dir;
+}
 const S=DATA.stats;document.getElementById("snapdate").textContent=DATA.date;
-document.getElementById("kpis").innerHTML=[[S.profiles,"PT profiles"],[S.intl,"international benchmarks"],[S.supp,"supplements"],[S.rows,"firms in matrix"]].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[S.profiles,"competitor profiles"],[S.intl,"international benchmarks"],[S.supp,"supplements"],[S.rows,"firms in matrix"]].map(([n,l])=>`<div class="kpi"><b>${esc(n)}</b><span>${l}</span></div>`).join("");
 const tabs=[["s-top","Top threats"],["s-master","All firms"],["s-cov","Coverage"],["s-feat","Capabilities"],["s-tri","Traffic (graded)"],["s-links","Backlinks"],["s-traffic","Apps & audience"],["s-trust","Trust"]];
 const nav=document.getElementById("tabs");
-function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));try{localStorage.setItem("mc-tab",id)}catch(e){}}
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));nav.querySelectorAll("button").forEach(b=>{const on=b.dataset.id===id;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});try{localStorage.setItem("mc-tab",id)}catch(e){}}
 const has={"s-feat":DATA.features,"s-tri":DATA.tri,"s-links":DATA.links,"s-traffic":DATA.traffic,"s-trust":DATA.trust,"s-top":DATA.top};
-tabs.filter(([id])=>!(id in has)||(has[id]&&has[id].length)).forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
-function table(el,cols,rows,render){
-  let sortKey=null,dir=1,filter="";
-  function draw(){
-    let rs=rows.filter(r=>!filter||JSON.stringify(r).toLowerCase().includes(filter));
-    if(sortKey)rs=[...rs].sort((a,b)=>{const x=a[sortKey]??"",y=b[sortKey]??"";const nx=parseFloat(x),ny=parseFloat(y);return(!isNaN(nx)&&!isNaN(ny)?nx-ny:String(x).localeCompare(String(y)))*dir});
-    el.innerHTML="<thead><tr>"+cols.map(c=>`<th data-k="${c.k}" class="${c.v?'v':''}">${esc(c.l)}</th>`).join("")+"</tr></thead><tbody>"+rs.map(r=>"<tr>"+cols.map(c=>`<td>${render(c,r)}</td>`).join("")+"</tr>").join("")+"</tbody>";
-    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortKey===k?-dir:-1;sortKey=k;draw()});
+const shown=tabs.filter(([id])=>!(id in has)||(has[id]&&has[id].length));
+shown.forEach(([id,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
+function table(el,cols,rows,render,hideEmpty){
+  if(hideEmpty&&rows.length)cols=cols.filter(c=>rows.some(r=>val(r,c)!==""));
+  let sortI=-1,dir=1,filter="";
+  // The filter reads what the table shows: the values of its text columns, never field names or hidden fields.
+  const text=r=>cols.filter(c=>!c.v).map(c=>String(val(r,c))).join("\n").toLowerCase();
+  function draw(focus){
+    let rs=rows.filter(r=>!filter||text(r).includes(filter));
+    if(sortI>=0){const c=cols[sortI],isNum=numeric(rows.map(r=>val(r,c)));rs=[...rs].sort((a,b)=>cmp(val(a,c),val(b,c),dir,isNum))}
+    el.innerHTML="<thead><tr>"+cols.map((c,i)=>`<th scope="col" class="${c.v?'v':''}" aria-sort="${i===sortI?(dir>0?'ascending':'descending'):'none'}"><button type="button" data-i="${i}" title="Sort by ${esc(c.l)}">${esc(c.l)}</button></th>`).join("")+"</tr></thead><tbody>"+(rs.length?rs.map(r=>"<tr>"+cols.map(c=>`<td>${render(c,r)}</td>`).join("")+"</tr>").join(""):`<tr class="empty"><td colspan="${cols.length}"><span class="note">No rows match the filter.</span></td></tr>`)+"</tbody>";
+    el.querySelectorAll("th button").forEach(b=>{b.onclick=()=>{const i=Number(b.dataset.i);dir=sortI===i?-dir:-1;sortI=i;draw(i)}});
+    if(focus!=null){const b=el.querySelector(`th button[data-i="${focus}"]`);if(b)b.focus()}
   }
-  draw();return f=>{filter=f.toLowerCase();draw()};
+  draw();return f=>{filter=String(f??"").trim().toLowerCase();draw()};
 }
-table(document.getElementById("t-top"),[{k:"rank",l:"#"},{k:"firm",l:"Firm"},{k:"threat",l:"Threat"},{k:"where",l:"Vertical(s)"},{k:"why",l:"Why"},{k:"trend",l:"Trend"}],DATA.top,(c,r)=>c.k==="threat"?pill(r.threat):c.k==="why"?`<span class="note">${esc(r.why)}</span>`:esc(r[c.k]));
-const mcols=[["name","Firm"],["threat_to_subject","Threat"],["type","Type"],["archetype","Archetype"],["verticals","Verticals"],["regulatory","Regulatory"],["business_model","Business model"],["owner_group","Owner"],["revenue_eur","Revenue €"],["revenue_year","Year"],["traffic_monthly_est","Traffic/mo"],["complaint_index","Complaint index"],["trustpilot","Trustpilot"],["gated_results","Gated?"],["country","Country"],["cluster","Cluster"]].map(([k,l])=>({k,l}));
-const fm=table(document.getElementById("t-master"),mcols,DATA.master,(c,r)=>c.k==="name"?nm(r,r.name||r.slug):c.k==="threat_to_subject"?pill(r.threat_to_subject):(["business_model","regulatory"].includes(c.k)?`<span class="note">${esc(r[c.k])}</span>`:esc(r[c.k])));
+const plain=(c,r)=>c.n?note(val(r,c)):esc(val(r,c));
+// Say which columns of a CSV the table above leaves out, so a missing column is never a surprise.
+function undrawn(id,cols,rows,hideEmpty){
+  if(!rows.length)return;
+  const keys=Object.keys(rows[0]),names=c=>[c.k].concat(c.a);
+  const known=cols.flatMap(names).concat(["slug","_link","null",""]);
+  const bare=hideEmpty?cols.filter(c=>names(c).some(k=>keys.includes(k))&&rows.every(r=>val(r,c)==="")).map(c=>c.l):[];
+  const unread=keys.filter(k=>!known.includes(k));
+  document.getElementById(id).textContent=[bare.length?"Not drawn, no value in any row: "+bare.join(", "):"",unread.length?"In the CSV but not read by this page: "+unread.join(", "):""].filter(Boolean).join(" · ");
+}
+table(document.getElementById("t-top"),[{k:"rank",l:"#"},{k:"firm",l:"Firm"},{k:"threat",l:"Threat"},{k:"where",l:"Vertical(s)"},{k:"why",l:"Why"},{k:"trend",l:"Trend"}],DATA.top,(c,r)=>c.k==="threat"?pill(r.threat):c.k==="why"?note(r.why):esc(r[c.k]));
+const mcols=[["name","Firm",["slug"]],["threat_to_subject","Threat"],["type","Type"],["archetype","Archetype"],["verticals","Verticals"],["regulatory","Regulatory",[],1],["business_model","Business model",[],1],["owner_group","Owner"],["revenue_eur","Revenue €"],["revenue_year","Year"],["traffic_monthly_est","Traffic/mo"],["complaint_index","Complaint index"],["trustpilot","Trustpilot"],["gated_results","Gated?"],["country","Country"],["cluster","Cluster"]].map(col);
+const fm=table(document.getElementById("t-master"),mcols,DATA.master,(c,r)=>c.k==="name"?nm(r,val(r,c)):c.k==="threat_to_subject"?pill(r.threat_to_subject):plain(c,r));
 document.getElementById("q-master").oninput=e=>fm(e.target.value);
 const vk=Object.keys(DATA.coverage[0]||{}).filter(k=>!["slug","name","threat"].includes(k));
-const fc=table(document.getElementById("t-cov"),[{k:"name",l:"Firm"},{k:"threat",l:"Threat"}].concat(vk.map(k=>({k,l:k,v:1}))),DATA.coverage,(c,r)=>c.k==="name"?esc(r.name):c.k==="threat"?pill(r.threat):(r[c.k]?'<span class="cell X">✓</span>':""));
+const fc=table(document.getElementById("t-cov"),[{k:"name",l:"Firm",a:["slug"]},{k:"threat",l:"Threat"}].concat(vk.map(k=>({k,l:k,v:1}))),DATA.coverage,(c,r)=>c.k==="name"?esc(val(r,c)):c.k==="threat"?pill(r.threat):(val(r,c)!==""?'<span class="cell X">✓</span>':""));
 document.getElementById("q-cov").oninput=e=>fc(e.target.value);
 const fk=Object.keys(DATA.features[0]||{}).filter(k=>!["group","slug","name","evidence_note","_link"].includes(k));
-const ff=table(document.getElementById("t-feat"),[{k:"name",l:"Firm"},{k:"group",l:"Group"}].concat(fk.map(k=>({k,l:k.replace(/_/g," "),v:1}))).concat([{k:"evidence_note",l:"Evidence"}]),DATA.features,(c,r)=>c.k==="name"?nm(r,r.name):c.k==="group"?esc(r.group):c.k==="evidence_note"?`<span class="note">${esc(r.evidence_note)}</span>`:cell(r[c.k]));
+const ff=table(document.getElementById("t-feat"),[{k:"name",l:"Firm",a:["slug"]},{k:"group",l:"Group"}].concat(fk.map(k=>({k,l:k.replace(/_/g," "),v:1}))).concat([{k:"evidence_note",l:"Evidence"}]),DATA.features,(c,r)=>c.k==="name"?nm(r,val(r,c)):c.k==="group"?esc(r.group):c.k==="evidence_note"?note(r.evidence_note):cell(r[c.k]));
 document.getElementById("q-feat").oninput=e=>ff(e.target.value);
-const tk=[["name","Firm"],["role","Role"],["pq_index","Complaint index"],["pq_label","Label"],["pq_resolution_pct","Resolved %"],["pq_category_rank","Category rank"],["trustpilot_score","Trustpilot"],["trustpilot_reviews","Reviews"],["google_rating","Google"],["app_ios","iOS"],["app_android","Android"],["awards","Awards"],["complaint_themes","Complaint themes"]].map(([k,l])=>({k,l}));
-const ft=table(document.getElementById("t-trust"),tk,DATA.trust,(c,r)=>["awards","complaint_themes","role"].includes(c.k)?`<span class="note">${esc(r[c.k])}</span>`:esc(r[c.k]));
+// TRUST.csv: names from competitive-landscape-templates.md §E; the third item lists older names still read.
+const tk=[["name","Firm",["slug"]],["role","Role",[],1],["complaint_category","Complaint category"],["complaint_index","Complaint index",["pq_index"]],["complaint_label","Label",["pq_label"]],["resolution_pct","Resolved %",["pq_resolution_pct"]],["category_rank","Category rank",["pq_category_rank"]],["badges","Badges",[],1],["review_score","Review score",["trustpilot_score"]],["review_count","Reviews",["trustpilot_reviews"]],["review_note","Review note",[],1],["google_rating","Google"],["app_ios","iOS"],["app_android","Android"],["awards","Awards",[],1],["controversies_sanctions","Controversies / sanctions",[],1],["complaint_themes","Complaint themes",[],1],["evidence_file","Evidence file",[],1],["last_verified","Verified"]].map(col);
+const firm=(c,r)=>c.k==="name"||c.k==="firm"?nm(r,val(r,c)):plain(c,r);
+const ft=table(document.getElementById("t-trust"),tk,DATA.trust,firm,true);
 document.getElementById("q-trust").oninput=e=>ft(e.target.value);
-const xk=[["threat_rank","Threat #"],["firm","Firm"],["domain","Domain"],["visits_mo","Visits/mo"],["pt_rank","PT rank"],["mom_change","MoM"],["traffic_alt_estimates","Other estimates"],["ios_rating","iOS"],["ios_count","iOS #"],["android_rating","Android"],["android_installs","Installs"],["facebook_followers","Facebook"],["youtube_subscribers","YouTube"],["notes","Notes"]].map(([k,l])=>({k,l}));
-const fx=table(document.getElementById("t-traffic"),xk,DATA.traffic,(c,r)=>["notes","traffic_alt_estimates"].includes(c.k)?`<span class="note">${esc(r[c.k])}</span>`:esc(r[c.k]));
+// TRAFFIC-TRIANGULATED.csv and TRAFFIC-APPS.csv: names from templates §F; columns a file does not have are not drawn.
+const fcols=[["threat_rank","Threat #"],["firm","Firm",["name","slug"]],["domain","Domain"],["visits_mo_best","Visits/mo (best)",["best_monthly_visits","visits_mo"]],["range_low","Low",["low"]],["range_high","High",["high"]],["grade","Grade",["confidence"]],["sources_used","Sources",["sources_count"],1],["national_rank","National rank",["pt_rank"]],["rank_bucket_real_users","Real-user rank bucket",["crux_pt_rank_bucket"]],["mom_change","MoM"],["tranco_rank","Tranco"],["similarweb_monthly","Similarweb"],["semrush_or_ahrefs_organic","Semrush/Ahrefs organic"],["audited_or_self_reported","Audited / self-reported",[],1],["traffic_alt_estimates","Other estimates",[],1],["ios_rating","iOS"],["ios_count","iOS #"],["android_rating","Android"],["android_installs","Installs"],["facebook_followers","Facebook"],["youtube_subscribers","YouTube"],["notes","Notes",[],1]].map(col);
+const fx=table(document.getElementById("t-traffic"),fcols,DATA.traffic,firm,true);
 document.getElementById("q-traffic").oninput=e=>fx(e.target.value);
-const tk2=[["domain","Domain"],["best_monthly_visits","Best visits/mo"],["low","Low"],["high","High"],["confidence","Grade"],["crux_pt_rank_bucket","CrUX PT bucket"],["tranco_rank","Tranco"],["similarweb_monthly","Similarweb"],["semrush_or_ahrefs_organic","Semrush/Ahrefs organic"],["audited_or_self_reported","Audited / self-reported"],["sources_count","# sources"],["notes","Notes"]].map(([k,l])=>({k,l}));
-const ftr=table(document.getElementById("t-tri"),tk2,DATA.tri,(c,r)=>["notes","audited_or_self_reported"].includes(c.k)?`<span class="note">${esc(r[c.k])}</span>`:esc(r[c.k]));
+const ftr=table(document.getElementById("t-tri"),fcols,DATA.tri,firm,true);
 document.getElementById("q-tri").oninput=e=>ftr(e.target.value);
-const lk=[["domain","Domain"],["role","Role"],["ahrefs_dr","Ahrefs DR"],["ahrefs_linking_websites","Linking sites"],["cc_ref_domains","CC ref. domains"],["cc_gov_referrers_n","Gov refs"],["cc_media_referrers_n","Media refs"],["openpagerank_score","Open PageRank"],["wikipedia_pt_pages","Wiki PT"],["cc_top_referrers","Top referrers"]].map(([k,l])=>({k,l}));
-const fl=table(document.getElementById("t-links"),lk,DATA.links,(c,r)=>["cc_top_referrers","role"].includes(c.k)?`<span class="note">${esc(r[c.k])}</span>`:esc(r[c.k]));
+const lk=[["domain","Domain"],["role","Role",[],1],["ahrefs_dr","Ahrefs DR"],["ahrefs_linking_websites","Linking sites"],["cc_ref_domains","CC ref. domains"],["cc_gov_referrers_n","Gov refs"],["cc_media_referrers_n","Media refs"],["openpagerank_score","Open PageRank"],["wikipedia_pt_pages","Wiki PT"],["cc_top_referrers","Top referrers",[],1]].map(col);
+const fl=table(document.getElementById("t-links"),lk,DATA.links,plain);
 document.getElementById("q-links").oninput=e=>fl(e.target.value);
-let start="s-top";try{start=localStorage.getItem("mc-tab")||start}catch(e){}
+undrawn("u-trust",tk,DATA.trust,true);undrawn("u-traffic",fcols,DATA.traffic,true);undrawn("u-tri",fcols,DATA.tri,true);undrawn("u-links",lk,DATA.links,false);
+let start=null;try{start=localStorage.getItem("mc-tab")}catch(e){}
+if(!shown.some(([id])=>id===start))start=shown[0][0];
 show(start);
 </script>
 </body>

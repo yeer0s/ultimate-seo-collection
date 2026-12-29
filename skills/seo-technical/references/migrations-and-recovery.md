@@ -120,7 +120,7 @@ Operating rules `[practitioner]`:
 
 Trigger, window and owner are written before the change ships (skill `seo-evidence` › experiments-and-revert-2 § Revert triggers); a human confirms mechanism before executing the performance rows, and executes the immediate rows first and diagnoses after.
 
-Cross-references: skill `seo-evidence` › experiments-and-revert-2 (designs, MDE/power, verdict states, attribution log), skill `seo-evidence` › evidence-and-tactics-1 (marks and denominators for every entry cited), `crawl-and-index.md` (crawlability, indexability, canonicals), `rendering-and-sitemaps-2.md` (sitemap, JS rendering), skill `seo-content` › gsc-page2-audit § 3 (cannibalisation class check), skill `seo-authority` › authority-links-and-pr (link acquisition and the EEA site-reputation note), `SKILL.md` (hard refusals and decision rules).
+Cross-references: skill `seo-evidence` › experiments-and-revert-2 (designs, MDE/power, verdict states, attribution log), skill `seo-evidence` › evidence-and-tactics-2 § Catalogue by family and evidence-and-tactics-3 § AVOID / § IT DEPENDS (marks and denominators for every entry cited), `crawl-and-index.md` (crawlability, indexability, canonicals), `rendering-and-sitemaps-2.md` (sitemap, JS rendering), skill `seo-content` › gsc-page2-audit § 3 (cannibalisation class check), skill `seo-authority` › authority-links-and-pr (link acquisition), skill `seo-authority` › authority-trust-and-distribution § Site reputation abuse — the EEA update (the EEA site-reputation note), `SKILL.md` (hard refusals and decision rules).
 
 ## Sources
 

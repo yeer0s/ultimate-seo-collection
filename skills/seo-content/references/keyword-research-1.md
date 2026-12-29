@@ -114,9 +114,9 @@ For very large sites, integrate GSC → BigQuery (Google's free integration) and
 
 ### GSC analysis SQL templates (BigQuery)
 
-▶ **Runnable version: [`scripts/gsc_bigquery.sql`](../scripts/gsc_bigquery.sql)** — parameterised (`@start`/`@end`), dry-runnable with `bq`. Prefer running that over retyping the blocks below; the four traps it documents were invisible for exactly as long as they lived in a markdown fence.
+▶ **Runnable version: [`scripts/gsc_bigquery.sql`](../scripts/gsc_bigquery.sql)** — parameterised (`@start`/`@end`), dry-runnable with `bq`. Prefer running that over retyping the blocks below; the traps it documents were invisible for exactly as long as they lived in a markdown fence.
 
-**Four things break naive queries here.** The first three are schema facts, confirmed against Google's own docs ([table reference](https://support.google.com/webmasters/answer/12917991), [query guidelines](https://support.google.com/webmasters/answer/12917174)):
+**Five things break naive queries here.** The first three are schema facts, confirmed against Google's own docs ([table reference](https://support.google.com/webmasters/answer/12917991), [query guidelines](https://support.google.com/webmasters/answer/12917174)):
 
 1. **The column is `url`, not `page`.**
 2. **There is no `position` column.** The export ships `sum_position`, a *sum over the row's impressions*, and it is **zero-based**. Average position is `SUM(sum_position)/SUM(impressions) + 1` — which is exactly what Google's own sample query computes. `AVG(sum_position)` is meaningless and, worse, it *runs*, returning plausible numbers that silently mis-rank everything you filter on.
@@ -125,6 +125,10 @@ For very large sites, integrate GSC → BigQuery (Google's free integration) and
 The fourth is not a schema fact but an alias trap, and it has an impeccable pedigree:
 
 4. **Don't reuse a column name as its own aggregate alias.** Google's published sample writes `sum(impressions) AS impressions`, which is legal **only because that sample has no `HAVING`**. Bolt one on and `HAVING SUM(impressions) > 1000` fails to compile — BigQuery resolves the bare name in `HAVING` to the *output alias*, giving "Aggregations of aggregations are not allowed". Copying the official sample and adding a filter is therefore a bug you inherit. Use `total_impressions`.
+
+The fifth is the hidden queries:
+
+5. **Filter out anonymized rows with `NOT is_anonymized_query`.** Otherwise every query Google hides collapses into one giant fake "query" that tops all three lists. Why the flag and not the value: the comment in `scripts/gsc_bigquery.sql`.
 
 ```sql
 -- High impressions, low CTR
@@ -135,6 +139,7 @@ SELECT query, url,
        ROUND(SUM(sum_position) / SUM(impressions) + 1, 1) AS avg_pos
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN '2026-04-10' AND '2026-05-10'
+  AND NOT is_anonymized_query
 GROUP BY query, url
 HAVING SUM(impressions) > 1000
    AND SUM(clicks) * 1.0 / SUM(impressions) < 0.02
@@ -146,6 +151,7 @@ SELECT query, url,
        SUM(impressions) AS total_impressions
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN '2026-04-10' AND '2026-05-10'
+  AND NOT is_anonymized_query
 GROUP BY query, url
 HAVING SUM(sum_position) / SUM(impressions) + 1 BETWEEN 11 AND 20
    AND SUM(impressions) > 500
@@ -158,6 +164,7 @@ SELECT query,
        STRING_AGG(DISTINCT url, ', ' ORDER BY url LIMIT 5) AS sample_urls
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN '2026-04-10' AND '2026-05-10'
+  AND NOT is_anonymized_query
 GROUP BY query
 HAVING COUNT(DISTINCT url) >= 2 AND SUM(impressions) > 500
 ORDER BY total_impressions DESC LIMIT 50;

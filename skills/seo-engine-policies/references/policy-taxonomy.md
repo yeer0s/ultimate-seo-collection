@@ -33,7 +33,7 @@ Every engine page maps the engine's own wording onto these classes and quotes th
 | 17 | Crawler access & directive handling | robots.txt dialect, meta robots, X-Robots-Tag, IndexNow | §8 |
 | 18 | AI-use controls | training opt-out, answer/grounding opt-out, snippet limits | §8 |
 
-A row on an engine page is: the class ID, the engine's own term (original language and translation), a quote of at most 25 words from the engine's document, the document reference, and a dated label. Coverage states per engine (COMPLETE, PARTIAL, ABSENT-SEARCHED, INCOMPLETE) are defined in the skill's SKILL.md and the plan's §7.5.
+A row on an engine page is: the class ID, the engine's own term (original language and translation), a quote of at most 25 words from the engine's document, the document reference, and a dated label. Coverage states per engine (COMPLETE, PARTIAL, ABSENT-SEARCHED, INCOMPLETE) are printed in each engine page's header line and counted in engine-matrix § Coverage summary. ABSENT-SEARCHED: the documents searched hold no site-level prohibitions (absence not established). INCOMPLETE: a primary document exists but could not be read (the skill's SKILL.md, rule 3; SCOPE-EXCEPTIONS.md). The build plan that first defined the four states is not shipped with this collection.
 
 ## Sources
 

@@ -62,7 +62,7 @@ Mismatch severities, as inherited `[practitioner]` — the severity words are ed
 | Blog post | "[service] in [city]" | CRITICAL | Build a real location page |
 | Type matches | — | ALIGNED | Compete on depth and UX, not structure |
 
-Record schema types present from **currently supported** SERP features only — exclude FAQ and HowTo, both retired (skill `seo-evidence` › titles-and-serp-tests holds the rich-result register and the retirement dates).
+Record schema types present from **currently supported** SERP features only — exclude FAQ and HowTo, both retired (skill `seo-evidence` › metadata-at-scale § Answer formatting and SERP features; it holds the rich-result register and the retirement dates).
 
 ### The SXO gap score is a house heuristic
 
@@ -139,7 +139,7 @@ Gate before calling a cluster done: both mandatory link directions present, no p
 - `content-and-intent.md#page-types-and-their-jobs` — page type → business role and conversion goal. Not restated here.
 - `content-and-intent.md#intent-diagnostic-from-serp` — query shape → intent → page type. This file is the inverse direction.
 - `content-and-intent-2.md#cannibalization` — post-hoc diagnosis; above is the build-time guard.
-- skill `seo-evidence` › titles-and-serp-tests — which rich results still exist, and the retirement dates behind "exclude FAQ/HowTo".
+- skill `seo-evidence` › metadata-at-scale § Answer formatting and SERP features — which rich results still exist, and the retirement dates behind "exclude FAQ/HowTo".
 - `programmatic-seo.md` — scaling page types by template, and the gates on doing so.
 - `./briefs-and-personas.md` — the per-page-type brief variants that turn a classification into a writing spec.
 

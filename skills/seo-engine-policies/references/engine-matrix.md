@@ -43,4 +43,4 @@ Legend: **Y** = prohibited/controlled and documented (cite the engine page's §5
 - ABSENT-SEARCHED: 8 — DuckDuckGo, Ecosia, Yahoo, Brave, OpenAI, Perplexity, Anthropic, ByteDance
 - INCOMPLETE: 0 — none
 
-Goal coverage (computed from the states, PLAN §7.5): 21 of 21 engines covered (COMPLETE/PARTIAL/ABSENT-SEARCHED), 0 INCOMPLETE under a scope exception.
+Goal coverage (computed from the states above): 21 of 21 engines covered (COMPLETE/PARTIAL/ABSENT-SEARCHED), 0 INCOMPLETE under a scope exception.

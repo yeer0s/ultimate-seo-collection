@@ -76,7 +76,7 @@ A wireframe full of "improve trust" is a to-do list nobody can action; the speci
 - `content-and-intent.md#content-brief-template` — the generic brief template. Fill it using the mode, rules and per-type variants above; not restated here.
 - `content-and-intent.md#page-types-and-their-jobs` — page type → business role and conversion goal.
 - `./page-types-and-serp-clustering.md` — classifying the page type a brief is written for, and the SERP-consensus read behind "what format Google rewards".
-- skill `seo-evidence` › titles-and-serp-tests — title and meta formulas, and which rich results still exist (the FAQPage position above).
+- `content-and-intent.md#title-tag-formula` — title and meta formulas; skill `seo-evidence` › metadata-at-scale § Answer formatting and SERP features — which rich results still exist (the FAQPage position above).
 - `keyword-research-1.md` — sourcing candidate keywords; skill `seo-ai-search` › ai-retrieval-and-citation — why information gain matters to answer engines.
 - Consumer-seat evaluation of a live surface is **not** in scope here — that is `consumer-lens` and `measured-journeys`, which test real people against a real page.
 
