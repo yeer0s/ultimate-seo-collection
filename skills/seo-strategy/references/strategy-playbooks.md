@@ -132,7 +132,6 @@ This table answers "which engines, and what does each need" on its own (with the
 
 ## Sources
 
-- research/REPORT.md §7 (ideas 2, 9, 10, 11, 16), checked 2026-10-11; PLAN §3 (playbook list) and §3.1.
 - Lanes and gate order: skill `seo-optimizer` › audit-output-and-templates.
 - Ledger counts: skill `seo-evidence` › evidence-and-tactics-1 (#56, #60, #118, #119, #19 sample counts); skill `seo-evidence` › titles-and-serp-tests (#2, #76, #155); skill `seo-authority` › authority-links-and-pr (#15); skill `seo-authority` › authority-trust-and-distribution (#62); skill `seo-evidence` › evidence-and-tactics-2 (#101 mark).
 - Practitioner counts: skill `seo-evidence` › practitioner-professional; skill `seo-evidence` › practitioner-technical-1; skill `seo-evidence` › practitioner-agentic; skill `seo-evidence` › practitioner-general.
