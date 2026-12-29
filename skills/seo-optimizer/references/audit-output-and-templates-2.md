@@ -80,7 +80,7 @@ Moved from SKILL.md 2026-09-22 (content unchanged). Use it to fill the "Token bu
 | Technical audit (200-route site) | 30-60k | No — needs the report here |
 | Redirect map for site migration | 20-50k | Partial |
 
-**Outsource rule:** mechanical sweeps across many files → GLM/OpenCode via `outsource-task` skill. Judgment-dense work (pSEO design, schema strategy, slug taxonomy, content briefs) → in-session.
+**Outsource rule:** mechanical sweeps across many files → a cheaper model or a batch coding agent, if your setup has one (this collection ships no outsourcing skill). Judgment-dense work (pSEO design, schema strategy, slug taxonomy, content briefs) → in-session.
 
 ## Sources
 - nowork-studio/notfair-plugin@seo/shared/seo-best-practices.md (phase-2 adapted file research/adapted/nowork-studio__notfair-plugin/seo-improvement-lanes.md) — the seven improvement lanes with their confusions, the one-primary-lane rule, and the seven-step gate order with stop-at-first-failure. INTEGRATE, MIT.

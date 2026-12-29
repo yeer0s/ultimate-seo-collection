@@ -11,7 +11,7 @@ Other parts of the same original file: [practitioner-technical-1.md](practitione
 
 ## How to read this file
 
-Everything in this file is `[practitioner]` unless it carries a documented label (engine documentation, cited with its URL and read date) or carries a study bridge `[measured: MARK #N]` pointing at an entry in `evidence-and-tactics-1.md`, where the sample count, controlled count, and printed effect live. A mark here is a pointer, not a verdict: MAINSTREAM means published at least three times, not "works".
+Everything in this file is `[practitioner]` unless it carries a documented label (engine documentation, cited with its URL and read date) or carries a study bridge `[measured: MARK #N]` pointing at an entry in the catalogue — `evidence-and-tactics-2.md` § Catalogue by family, with the AVOID and IT DEPENDS entries in full in `evidence-and-tactics-3.md` — where the sample count, controlled count, and printed effect live. A mark here is a pointer, not a verdict: MAINSTREAM means published at least three times, not "works".
 
 **Two evidence tiers live in this file, and they are not interchangeable.** Both are `[practitioner]`; what separates them is whether the attribution was ever checked.
 

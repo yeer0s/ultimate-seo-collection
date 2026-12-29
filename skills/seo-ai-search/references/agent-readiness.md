@@ -158,7 +158,7 @@ No controlled public study ties accessibility-tree quality or WebMCP to agent ta
 
 ## Unverified
 
-- `[unverified: origin-trial status]` The plan's defect note says no origin trial is needed now. The changelog read on 2026-10-11 says nothing about origin trials, and the source says local Chrome without the trial shows the WebMCP audits as N/A. Until a Chrome or Lighthouse page settles it, say "PSI runs the WebMCP audits; local Chrome may show N/A" and nothing stronger.
+- `[unverified: origin-trial status]` The build plan's defect note (the plan is not shipped with this collection) says no origin trial is needed now. The changelog read on 2026-10-11 says nothing about origin trials, and the source says local Chrome without the trial shows the WebMCP audits as N/A. Until a Chrome or Lighthouse page settles it, say "PSI runs the WebMCP audits; local Chrome may show N/A" and nothing stronger.
 - Content-Signal CC0 publication: Cloudflare published Content-Signal as a CC0 policy on 2025-09-24, and Google has made no statement on it [unverified: contentsignals.org not saved; no saved page dates the Cloudflare CC0 release].
 - ARD discovery order and fail rule: discovery runs robots `Agentmap:` → `<link rel="ai-catalog">` → HTTP `Link … rel="ai-catalog"` → `/.well-known/ai-catalog.json`; a catalog that is signalled but invalid or unreachable adds a counted Lighthouse fail [unverified: the saved Lighthouse PR text does not state the discovery order or how an invalid catalog scores].
 - MCP well-known proposals: SEP-2127 (MCP Server Cards) is an unmerged proposal and `/.well-known/mcp.json` (SEP-1649) was closed — do not recommend it [unverified: the saved modelcontextprotocol repository page does not mention SEP-2127 or SEP-1649].

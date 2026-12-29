@@ -39,7 +39,7 @@ Open one reference per load-when row the question touches (a "by H2" row: only t
 | an AI company's crawler policy or opt-out text | `seo-engine-policies` |
 | does llms.txt or a GEO tactic work (ledger) | `seo-evidence` |
 | robots.txt syntax, rendering, schema | `seo-technical` |
-| UX and conversion of the page | `site-improvement` |
+| UX and conversion of the page | no skill in this collection: say it is out of scope here |
 
 ## Rules
 

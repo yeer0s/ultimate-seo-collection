@@ -19,6 +19,14 @@
 -- and Google's published sample computes average position as exactly
 -- ((sum(sum_position) / sum(impressions)) + 1.0).
 --
+-- ANONYMIZED QUERIES. Rows whose query Google hides carry the boolean
+-- `is_anonymized_query`. Every query below filters them out with
+-- `NOT is_anonymized_query`; otherwise all hidden queries collapse into one
+-- giant fake "query" that tops every list. `query IS NOT NULL` alone is not
+-- enough: the export help page (Search Console Help 12917991, as read for the
+-- 2026-12-29 review) describes the hidden value as a zero-length string in one
+-- line and as null in another. Filter on the flag, not on the value.
+--
 -- THE ALIAS TRAP — narrower than it looks, and fatal only with HAVING.
 -- Google's own sample writes `sum(impressions) AS impressions`, which is fine
 -- BECAUSE IT HAS NO HAVING CLAUSE. Add one, and `HAVING SUM(impressions) >
@@ -54,6 +62,7 @@ SELECT
   ROUND(SUM(sum_position) / SUM(impressions) + 1, 1) AS avg_position
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN @start AND @end
+  AND NOT is_anonymized_query
 GROUP BY query, url
 HAVING SUM(impressions) > 1000
    AND SUM(clicks) * 1.0 / SUM(impressions) < 0.02
@@ -71,6 +80,7 @@ SELECT
   SUM(clicks)                                        AS total_clicks
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN @start AND @end
+  AND NOT is_anonymized_query
 GROUP BY query, url
 HAVING SUM(sum_position) / SUM(impressions) + 1 BETWEEN 11 AND 20
    AND SUM(impressions) > 500
@@ -90,6 +100,7 @@ SELECT
   STRING_AGG(DISTINCT url, ', ' ORDER BY url LIMIT 5) AS sample_urls
 FROM `searchconsole.searchdata_url_impression`
 WHERE data_date BETWEEN @start AND @end
+  AND NOT is_anonymized_query
 GROUP BY query
 HAVING COUNT(DISTINCT url) >= 2
    AND SUM(impressions) > 500

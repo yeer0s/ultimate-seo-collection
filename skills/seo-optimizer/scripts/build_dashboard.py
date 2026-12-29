@@ -6,31 +6,34 @@ FEATURES-firm-x-capability.csv, TRUST.csv, TRAFFIC-APPS.csv, TRAFFIC-TRIANGULATE
 dimensions/threat-ranking-and-white-space.md (6 columns: rank | firm | threat | where | why | trend).
 After building, validate: extract the <script> body and run `node --check`.
 """
-import csv, json, os, re, sys, glob, datetime
+import argparse, csv, datetime, html, io, json, os, re, sys
 
-D = sys.argv[1]
-TITLE = sys.argv[sys.argv.index("--title") + 1] if "--title" in sys.argv else "Competition landscape"
-M = os.path.join(D, "matrices")
+DEFAULT_TITLE = "Competition landscape"
 
-def read_csv(name):
-    p = os.path.join(M, name)
+
+def read_csv(folder, name):
+    """The rows of a CSV as merge_rows.py writes it, or as Excel saves it: ";" or tab between cells, Windows-1252."""
+    p = os.path.join(folder, name)
     if not os.path.exists(p):
         return []
-    with open(p, encoding="utf-8-sig", newline="") as fh:
-        return list(csv.DictReader(fh))
+    with open(p, "rb") as fh:
+        raw = fh.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")
+        print(f"warn: {name} is not UTF-8; read as Windows-1252, check the accented letters", file=sys.stderr)
+    m = re.match(r'\s*"?[\w .-]+"?\s*([,;\t])', text)  # what follows the first header name
+    return list(csv.DictReader(io.StringIO(text, newline=""), delimiter=m.group(1) if m else ","))
 
-master = read_csv("MASTER-competitors.csv")
-coverage = read_csv("COVERAGE-firm-x-vertical.csv")
-features = read_csv("FEATURES-firm-x-capability.csv")
-trust = read_csv("TRUST.csv")
-traffic = read_csv("TRAFFIC-APPS.csv")          # apps & audience (optional)
-tri = read_csv("TRAFFIC-TRIANGULATED.csv")     # graded traffic (optional)
-links = read_csv("LINKS-AUTHORITY.csv")        # backlinks (optional)
 
-top = []
-tp = os.path.join(D, "dimensions", "threat-ranking-and-white-space.md")
-if os.path.exists(tp):
-    for line in open(tp, encoding="utf-8").read().split("\n"):
+def read_top(path):
+    top = []
+    if not os.path.exists(path):
+        return top
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+    for line in lines:
         c = [x.strip() for x in line.strip().strip("|").split("|")]
         if len(c) != 6:
             continue
@@ -40,27 +43,70 @@ if os.path.exists(tp):
             top.append({"rank": m.group(1), "_n": int(m.group(1)), "firm": c[1].replace("**", ""),
                         "threat": re.sub(r"~~.*?~~", "", c[2]).replace("**", "").strip(),
                         "where": c[3], "why": re.sub(r"\(`.*?\)\s*$", "", c[4]).strip(), "trend": c[5]})
+    top.sort(key=lambda t: t.pop("_n"))
+    return top
 
-top.sort(key=lambda t: t.pop("_n"))
 
-def link(slug):
-    for sub in ("competitors", "international"):
-        if slug and os.path.exists(os.path.join(D, sub, slug + ".md")):
-            return f"{sub}/{slug}.md"
-    return ""
+def script_json(data):
+    """JSON that is safe inside <script>: no "<" (so no </script> or <!--) and no raw line separators."""
+    s = json.dumps(data, ensure_ascii=False)
+    return s.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
-for r in master + features:
-    r["_link"] = link(r.get("slug"))
 
-count = lambda sub, cond=lambda f: True: len([f for f in os.listdir(os.path.join(D, sub))
-                                               if f.endswith(".md") and cond(f)]) if os.path.isdir(os.path.join(D, sub)) else 0
-data = {"title": TITLE, "date": datetime.date.today().isoformat(),
-        "master": master, "coverage": coverage, "features": features, "trust": trust, "traffic": traffic, "tri": tri, "links": links, "top": top,
-        "stats": {"profiles": count("competitors"), "intl": count("international", lambda f: not f.startswith("_")),
-                  "supp": count("_supplements"), "rows": len(master)}}
+def render(template, data, title):
+    """Fill both placeholders in ONE pass, so text inserted for one is never scanned for the other:
+    a data cell holding "__TITLE__" stays data, and a title with a quote never lands inside the JSON."""
+    fill = {"/*__DATA__*/null": script_json(data), "__TITLE__": html.escape(title, quote=True)}
+    return re.sub(r"/\*__DATA__\*/null|__TITLE__", lambda m: fill[m.group(0)], template)
 
-tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard_template.html"), encoding="utf-8").read()
-out = tpl.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-out = out.replace("__TITLE__", TITLE.replace("<", "&lt;"))
-open(os.path.join(D, "LANDSCAPE.html"), "w", encoding="utf-8").write(out)
-print("ok", data["stats"], "top", len(top))
+
+def main(argv=None):
+    p = argparse.ArgumentParser(
+        prog="build_dashboard.py", formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(__doc__ or "").strip())
+    p.add_argument("folder", help="the output folder that holds matrices/ (LANDSCAPE.html is written into it)")
+    p.add_argument("--title", default=DEFAULT_TITLE, help=f'page title (default: "{DEFAULT_TITLE}")')
+    args = p.parse_args(argv)
+    D, M = args.folder, os.path.join(args.folder, "matrices")
+    if not os.path.isdir(D):
+        sys.exit(f"error: {D!r} is not a folder")
+
+    master = read_csv(M, "MASTER-competitors.csv")
+    features = read_csv(M, "FEATURES-firm-x-capability.csv")
+
+    def link(slug):
+        for sub in ("competitors", "international"):
+            if slug and os.path.exists(os.path.join(D, sub, slug + ".md")):
+                return f"{sub}/{slug}.md"
+        return ""
+
+    trust, traffic, tri = (read_csv(M, n) for n in ("TRUST.csv", "TRAFFIC-APPS.csv", "TRAFFIC-TRIANGULATED.csv"))
+    for r in master + features + trust + traffic + tri:
+        r["_link"] = link(r.get("slug"))
+
+    def count(sub, cond=lambda f: True):
+        d = os.path.join(D, sub)
+        return len([f for f in os.listdir(d) if f.endswith(".md") and cond(f)]) if os.path.isdir(d) else 0
+
+    top = read_top(os.path.join(D, "dimensions", "threat-ranking-and-white-space.md"))
+    data = {"title": args.title, "date": datetime.date.today().isoformat(),
+            "master": master, "coverage": read_csv(M, "COVERAGE-firm-x-vertical.csv"), "features": features,
+            "trust": trust,
+            "traffic": traffic,   # TRAFFIC-APPS.csv: apps & audience (optional)
+            "tri": tri,           # TRAFFIC-TRIANGULATED.csv: graded traffic (optional)
+            "links": read_csv(M, "LINKS-AUTHORITY.csv"),       # backlinks (optional)
+            "top": top,
+            "stats": {"profiles": count("competitors"), "intl": count("international", lambda f: not f.startswith("_")),
+                      "supp": count("_supplements"), "rows": len(master)}}
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "dashboard_template.html"), encoding="utf-8") as fh:
+        tpl = fh.read()
+    with open(os.path.join(D, "LANDSCAPE.html"), "w", encoding="utf-8") as fh:
+        fh.write(render(tpl, data, args.title))
+    print("ok", data["stats"], "top", len(top))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

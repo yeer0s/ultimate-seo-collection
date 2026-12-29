@@ -99,7 +99,7 @@ These are gaps in the installed harness; each row names the defect it closes.
 
 ## Known harness defects (D1–D8)
 
-The installed `site-improvement` harness was read as data, not run. Do not copy its checks with these defects in them.
+The in-house `site-improvement` harness (not shipped with this collection) was read as data, not run. Do not copy its checks with these defects in them.
 
 | ID | Location | Defect |
 |---|---|---|

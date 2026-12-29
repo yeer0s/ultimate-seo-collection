@@ -65,8 +65,8 @@ A consumer comparison portal is a comparison site by construction: every results
 
 ## Cross-references
 
-- `programmatic-seo.md` — the programmatic quality checklist, doorway test, template patterns, indexation rules, failure modes. Not restated here.
-- skill `seo-evidence` › titles-and-serp-tests — price-in-title evidence (#155 vs #157/#158), title testing method, CTR-vs-qualified-clicks.
+- `programmatic-seo.md` — the programmatic quality checklist, doorway test, template patterns; `programmatic-seo-2.md` — indexation rules, failure modes. Not restated here.
+- skill `seo-evidence` › titles-and-serp-tests — price-in-title evidence (#155 vs #157/#158); skill `seo-evidence` › metadata-at-scale — title testing method, CTR-vs-qualified-clicks.
 - skill `seo-technical` › schema-reference — `ItemList`, `Product`, `SoftwareApplication` shapes and required fields; the `FAQPage` retirement.
 - skill `seo-technical` › crawl-and-index — canonical and indexability.
 - skill `seo-technical` › rendering-and-sitemaps — the JSON-LD baseline.

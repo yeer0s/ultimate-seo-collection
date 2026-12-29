@@ -184,7 +184,7 @@ Two implementation notes taken from that file `[practitioner]`: match `<script �
 ## Cross-references
 
 - `rendering-and-sitemaps.md#structured-data-json-ld` — `Organization`, `WebSite`, `BreadcrumbList`, the obsolete `SearchAction` / sitelinks search box (removed 21 Nov 2024), and the robots.txt collision it used to create.
-- skill `seo-evidence` › titles-and-serp-tests — which rich results actually change the SERP line, and how to test a change rather than assume it.
+- skill `seo-evidence` › metadata-at-scale § Answer formatting and SERP features — which rich results actually change the SERP line, and how to test a change rather than assume it.
 - skill `seo-content` › comparison-pages — `Product` + `AggregateRating`, `SoftwareApplication` and `ItemList` as applied to comparison and roundup pages, with the fairness constraints that go with them.
 - skill `seo-content` › local-and-maps-seo — `LocalBusiness` subtypes, required properties, multi-location `branchOf`.
 

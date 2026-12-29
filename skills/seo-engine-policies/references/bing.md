@@ -86,7 +86,7 @@
 - NOCACHE/NOARCHIVE govern Copilot and training (compare google.md §8) [documented: https://www.bing.com/webmasters/help/robots-meta-tags-and-attributes-that-bing-supports-5198d240, 2026-10-11].
 
 ## 10. Practitioner layer
-- For retrieval-time answers, rank in the index the model actually searches — Bing named [practitioner: practitioner-technical-1.md:47 · consensus · 2 thr / 236 · newest 2026-05].
+- For retrieval-time answers, rank in the index the model actually searches — Bing named [practitioner: anonymised sources · consensus · 2 thr / 236 · newest 2026-05].
 
 ## 11. Unverified
 - Site-owner notification of an action [unverified: no notification report for webspam actions in the read docs].

@@ -30,7 +30,7 @@
 - **[Oct 2026]** First public release — 8 skills, 109 files
 - **[Oct 2026]** Engine policy pages for 11 search and AI engines, each claim dated to the day it was read
 - **[Oct 2026]** An 87-play spam catalogue built for *defence*: how each manipulation works, its tells, the engine rule and the counter
-- **[Oct 2026]** A 32-case eval set ships in `skills/seo-optimizer/evals/` so you can test the pack on your own model
+- **[Oct 2026]** An eval set ships in `skills/seo-optimizer/evals/` so you can test the pack on your own model: 33 cases (32 at first release, one added in v1.1.0) plus 14 routing probes
 
 ---
 
@@ -95,8 +95,12 @@ illustration.
 
 - **Reads and writes:** nothing on its own. The skills are Markdown that Claude reads.
 - **Network:** one optional script, `skills/seo-content/scripts/autocomplete_expand.py`, calls
-  `suggestqueries.google.com` (Google Autocomplete) to expand keywords. It needs `requests`
-  and runs only when you run it.
+  `suggestqueries.google.com` (Google Autocomplete) to expand keywords. It runs only when you
+  run it, and stops at `--max-requests` (default 10000).
+- **Dependencies:** none beyond Python 3. All three scripts (`autocomplete_expand.py`,
+  `merge_rows.py`, `build_dashboard.py`) use the standard library only. Two code snippets
+  printed inside the keyword-research references import `requests`; if you paste those, install
+  it first with `pip install requests`.
 - **BigQuery:** `skills/seo-content/scripts/gsc_bigquery.sql` holds queries for your own
   Search Console bulk export. Run them yourself, in your own project.
 - **Competitor research:** the protocol in `skills/seo-optimizer/references/competitive-landscape-research.md`
@@ -123,7 +127,9 @@ MIT — see [LICENSE](LICENSE). Free to use, change and share, including commerc
 as the copyright notice stays with it.
 
 Parts of the collection adapt open-source work under the MIT, Apache 2.0 and CC BY 4.0
-licences. Attribution and the full licence texts are in
+licences. Attribution, the full MIT and Apache 2.0 licence texts and the CC BY 4.0 notice
+(a notice, not the licence text: read that at
+<https://creativecommons.org/licenses/by/4.0/legalcode>) are in
 [`skills/seo-optimizer/THIRD-PARTY-NOTICES.md`](skills/seo-optimizer/THIRD-PARTY-NOTICES.md);
 keep that file with any copy.
 

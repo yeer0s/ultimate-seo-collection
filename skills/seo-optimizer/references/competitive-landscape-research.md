@@ -1,6 +1,8 @@
 # Competitive landscape research (OP3)
 
-Status: DRAFT (distilled from one overnight + one daytime run, ~130 firms, 9 rounds). Imported into
+Status: DRAFT. Here DRAFT means the protocol is distilled from one overnight + one daytime run (~130
+firms, 9 rounds) in one market and has not been repeated in a second one: treat its counts, caps and
+thresholds as `[unvalidated house heuristic]` and adjust them to your market. Imported into
 `seo-optimizer` 2026-10-15 from the standalone `competitive-landscape-research` protocol.
 
 ## Contents
@@ -95,9 +97,9 @@ P0 Frame ─► P1 Scaffold ─► P2 Cluster discovery (parallel) ─► P3 Mer
 | Phase | What happens | Agents | Output |
 |---|---|---|---|
 | **P0 Frame** | Pin inputs (§0); read prior knowledge; define clusters (one per vertical group + horizontal + international + platforms/AI + content/tools + state/associations) | you | cluster list |
-| **P1 Scaffold** | Create the folder layout (§4); write `_method/BRIEF.md`, `PROFILE-TEMPLATE.md`, `OWNERSHIP.md` (which cluster owns which profile), `PRIOR-KNOWLEDGE.md` | you | method files |
+| **P1 Scaffold** | Create the folder layout (§4); write `_method/BRIEF.md`, `PROFILE-TEMPLATE.md`, `OWNERSHIP.md` (which cluster owns which profile), `PRIOR-KNOWLEDGE.md`, `_method/verticals.json` (the subject's vertical keys = the COVERAGE columns, §4) | you | method files |
 | **P2 Cluster discovery** | One agent per cluster, in parallel, each writing profiles + vertical file + jsonl rows + sources + gaps. Ownership table prevents duplicate profiles; non-owners write `_supplements/<slug>--<cluster>.md` | 8–12 parallel | ~60–70 % of final firms |
-| **P3 Merge + baseline** | Merge jsonl → MASTER/COVERAGE CSVs (`scripts/merge_rows.py`); one agent reads the subject's code/product into `dimensions/<subject>-baseline.md` with file:line evidence | 1 | baseline, matrices |
+| **P3 Merge + baseline** | Merge jsonl → MASTER/COVERAGE CSVs (`scripts/merge_rows.py`; COVERAGE columns from `_method/verticals.json`, or from the rows when that file is absent); one agent reads the subject's code/product into `dimensions/<subject>-baseline.md` with file:line evidence | 1 | baseline, matrices |
 | **P4 Gap-close + fact-check** | Read every `gaps/*.md`; 2–3 agents close search-starved items (2nd-tier players, unsearched sub-verticals); one fact-checker grades the 10–20 hottest claims CONFIRMED / CORRECTED / UNVERIFIABLE at primary sources; apply fixes | 3–4 | fact-check file, new profiles |
 | **P5 Dimensions** | Cross-cutting analysts read all files: regulation & business models; features/UX matrix (subject row from baseline); trust & reputation; ownership/M&A/entry; threat ranking + white space + positioning lines + risks; AI/platform substitutes | 2–3 | `dimensions/*.md`, FEATURES/TRUST CSVs |
 | **P6 Verify (browser)** | One agent only drives the real browser: regulator registers, pages that blocked fetchers, gated flows (observe what is asked *before* results, use obviously fictional values only if a step needs input, never submit) | 1 | browser-verification file; editor applies fixes |
@@ -155,8 +157,15 @@ registry financial bands**. Methods in `references/competitive-landscape-methods
 ├── matrices/                 MASTER, COVERAGE, FEATURES, TRUST, TRAFFIC CSVs; serp-raw*.csv; rows-*.jsonl
 ├── sources/sources-<cluster>.md   URL | what it supports | accessed date
 ├── gaps/gaps-<cluster>.md    seen-not-profiled (with reason), blocked pages, unknowns; SATURATION-VERDICT*.md
-└── _method/                  BRIEF, PROFILE-TEMPLATE, OWNERSHIP, PRIOR-KNOWLEDGE, CHANGELOG-corrections
+└── _method/                  BRIEF, PROFILE-TEMPLATE, OWNERSHIP, PRIOR-KNOWLEDGE, CHANGELOG-corrections,
+                              verticals.json (optional: the COVERAGE columns)
 ```
+
+`_method/verticals.json` lists the subject's vertical keys in column order. `scripts/merge_rows.py` reads
+either a list, `["energy", "car", "credit_card"]`, or an object with aliases,
+`{"verticals": ["energy", "car"], "aliases": {"auto": "car"}}`. A row's `verticals[]` value marks a key
+when it contains the key as whole words (`car insurance` marks `car`; `credit_card` does not). Without the
+file, the columns are the values found in the rows.
 
 Templates: `references/competitive-landscape-templates.md` (brief, profile, jsonl schema, feature columns, trust columns,
 README, snapshot). Scripts: `scripts/merge_rows.py`, `scripts/build_dashboard.py` +

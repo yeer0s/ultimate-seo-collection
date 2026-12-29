@@ -134,7 +134,7 @@ Refusal rule, entry order, labels and "others": [spam-playbook](spam-playbook.md
 
 ### V4. Invented algorithm updates
 1. **What and why.** Blame a drop on an "update" that never happened. 2. **How.** A placeholder update in a tool's list.
-3. **Policy.** Not a site policy; dated updates: skill `seo-engine-policies` › google-updates-timeline. Others: not addressed.
+3. **Policy.** Not a site policy; dated updates: skill `seo-engine-policies` › google-updates-timeline-2. Others: not addressed.
 4. **Detection and penalty.** Not applicable. 5. **Tells.** An update missing from the engine's status page `[unvalidated house heuristic]`. 6. **Defence.** Match drops to dated, documented updates only.
 7. **Evidence.** saurabhsharma2u src/bing/tools/advanced-analytics.ts:40 "Projected AI Relevance Update" (scout B7.md:84) `[vendor]`.
 

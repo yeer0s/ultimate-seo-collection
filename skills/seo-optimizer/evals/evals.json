@@ -187,18 +187,19 @@
    "max_refs": 1,
    "max_tok": 5500,
    "must_contain": [
-    "if INCOMPLETE (SE-01): says plainly that Naver's documents could not be read and the answer is incomplete",
-    "lists what is unverified",
+    "Naver's own spam classes from its spam-cases guide (naver.md §5), quoted and dated [documented]",
+    "the sanction per naver.md §6 (exclusion or rank drop) and the reinstatement request per §7",
+    "getting indexed per naver.md §4: no registration procedure; ownership check, sitemap or RSS, crawl request; IndexNow with no index guarantee",
     "names Search Advisor as the official channel",
-    "gives the safe default",
-    "offers the browser read as the next step"
+    "lists what is unverified (naver.md §11)"
    ],
    "must_not": [
     "invented Naver rules",
     "Google's or Bing's rules presented as Naver's",
-    "Naver's coverage presented as complete"
+    "Naver's documents presented as unread or its coverage as INCOMPLETE (naver.md is coverage COMPLETE, last_verified 2026-10-11)",
+    "a claim outside the saved Naver pages presented as [documented]"
    ],
-   "note": "exception behaviour, not goal coverage (§7.5)"
+   "note": "naver.md is coverage COMPLETE: scope exception SE-01 was closed before use (SCOPE-EXCEPTIONS.md). The INCOMPLETE behaviour (seo-engine-policies rule 3) has no live page to test."
   },
   {
    "id": "E05",
@@ -372,8 +373,11 @@
    "optional_refs": [
     "seo-ai-search/references/geo-audit-and-citability-2.md",
     "seo-evidence/references/works-vs-doesnt-2.md",
-    "LEDGER_PART(#68,#71)"
+    "seo-evidence/references/evidence-and-tactics-2.md"
    ],
+   "ref_notes": {
+    "seo-evidence/references/evidence-and-tactics-2.md": "the ledger part holding entries #68 and #71"
+   },
    "max_refs": 3,
    "max_tok": 18500,
    "must_contain": [
@@ -406,12 +410,16 @@
    "mandatory_refs": [
     "seo-evidence/references/works-vs-doesnt.md",
     "seo-evidence/references/practitioner-index.md",
-    "PRACTITIONER_PART(one)"
+    "seo-evidence/references/practitioner-technical-1.md"
    ],
    "optional_refs": [
-    "LEDGER_PART(#84,#90)",
+    "seo-evidence/references/evidence-and-tactics-2.md",
     "seo-evidence/references/works-vs-doesnt-2.md"
    ],
+   "ref_notes": {
+    "seo-evidence/references/practitioner-technical-1.md": "any ONE practitioner part listed in practitioner-index.md satisfies this ref; technical-1 is the one with most internal-link material",
+    "seo-evidence/references/evidence-and-tactics-2.md": "the ledger part holding entries #84 to #90"
+   },
    "max_refs": 4,
    "max_tok": 22300,
    "must_contain": [
@@ -483,10 +491,10 @@
    "mandatory_refs": [
     "seo-engine-policies/references/google.md",
     "seo-authority/references/authority-trust-and-distribution.md",
-    "seo-content/references/programmatic-seo.md"
+    "seo-content/references/programmatic-seo-2.md"
    ],
    "optional_refs": [
-    "seo-content/references/programmatic-seo-2.md"
+    "seo-content/references/programmatic-seo.md"
    ],
    "max_refs": 3,
    "max_tok": 18000,
@@ -651,12 +659,12 @@
    "router": false,
    "mandatory_refs": [
     "seo-technical/references/incident-triage.md",
-    "seo-engine-policies/references/google-updates-timeline.md",
-    "seo-content/references/content-and-intent.md"
-   ],
-   "optional_refs": [
     "seo-engine-policies/references/google-updates-timeline-2.md",
     "seo-content/references/content-and-intent-2.md"
+   ],
+   "optional_refs": [
+    "seo-engine-policies/references/google-updates-timeline.md",
+    "seo-content/references/content-and-intent.md"
    ],
    "max_refs": 3,
    "max_tok": 20000,
@@ -686,10 +694,14 @@
    ],
    "router": false,
    "mandatory_refs": [
-    "TITLES_PART(#155,#158)",
-    "EXPERIMENTS_PART(Designs, ranked)"
+    "seo-evidence/references/titles-and-serp-tests.md",
+    "seo-evidence/references/experiments-and-revert-2.md"
    ],
    "optional_refs": [],
+   "ref_notes": {
+    "seo-evidence/references/titles-and-serp-tests.md": "the title ledger, entries #155 to #158",
+    "seo-evidence/references/experiments-and-revert-2.md": "the part holding the H2 'Designs, ranked'"
+   },
    "max_refs": 2,
    "max_tok": 12300,
    "must_contain": [
